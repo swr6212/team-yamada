@@ -1206,9 +1206,113 @@ MonoBehaviour:
     - moveType: 0
       enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
       appearanceWeight: 80
-    - moveType: 3
+    - moveType: 0
       enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
       appearanceWeight: 10
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 2
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 0
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 0
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 2
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
+  - waveDuration: 5
+    spawnInterval: 1
+    enemyMinRate: 1
+    enemyMaxRate: 5
+    enemyDatas:
+    - moveType: 3
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
   - waveDuration: 5
     spawnInterval: 1
     enemyMinRate: 1
