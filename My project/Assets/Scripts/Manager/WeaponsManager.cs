@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -7,7 +8,7 @@ public static class WeaponsManager
 
     static public void AddWeapon(int weaponId)
     {
-        if (!weaponList.Exists(w => w.whichWand == weaponId))
+        if (!weaponList.Exists(w  => w.whichWand == weaponId))
         {
             WandData wand = new WandData();
             wand.whichWand = weaponId;
