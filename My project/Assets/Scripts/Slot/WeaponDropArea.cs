@@ -1,59 +1,53 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using System.Collections.Generic;
 
 public class WeaponDropArea : MonoBehaviour, IDropHandler
 {
-    [Header("装備スロットのImageを登録")]
-    [SerializeField]
-    private List<Image> equippedWeaponImages = new List<Image>();
-
     [Header("マテリアスロット管理")]
     [SerializeField]
     private MateriaSlotManager materiaSlotManager;
 
+    [Header("杖のマス目管理")]
+    [SerializeField]
+    private WandGridManager wandGridManager;
+
+    private Image targetImage;
+
     private void Awake()
     {
-        // Inspectorに登録されていなければ子から取得
-        if (equippedWeaponImages.Count == 0)
+        targetImage = GetComponent<Image>();
+
+        if (targetImage == null)
         {
-            Image[] images = GetComponentsInChildren<Image>(true);
-
-            foreach (Image image in images)
-            {
-                if (image.transform != transform)
-                {
-                    equippedWeaponImages.Add(image);
-                }
-            }
+            Debug.LogError("WeaponDropArea：装備枠にImageがありません！");
         }
-
-        // マテリアスロット管理を自動取得
-        if (materiaSlotManager == null)
-        {
-            materiaSlotManager =
-                FindFirstObjectByType<MateriaSlotManager>();
-        }
-
-        Debug.Log("装備スロット数: " + equippedWeaponImages.Count);
 
         if (materiaSlotManager == null)
         {
-            Debug.LogWarning(
-                "MateriaSlotManagerが見つかりません。"
-                + " マテリア装着エリアに追加してください。"
-            );
+            materiaSlotManager = FindFirstObjectByType<MateriaSlotManager>();
         }
+
+        if (wandGridManager == null)
+        {
+            wandGridManager = FindFirstObjectByType<WandGridManager>();
+        }
+
+        if (wandGridManager != null)
+        {
+            wandGridManager.HideGrid();
+        }
+
+        Debug.Log("WeaponDropArea起動");
     }
 
     public void OnDrop(PointerEventData eventData)
     {
+        Debug.Log("WeaponDropArea：OnDrop");
+
         if (eventData.pointerDrag == null)
             return;
 
-        // ドラッグされた武器を取得
         WeaponDrag weapon =
             eventData.pointerDrag.GetComponent<WeaponDrag>();
 
@@ -64,83 +58,95 @@ public class WeaponDropArea : MonoBehaviour, IDropHandler
 
         if (sourceImage == null || sourceImage.sprite == null)
         {
-            Debug.LogWarning(
-                "武器一覧のImageにSpriteが設定されていません。"
-            );
+            Debug.LogWarning("ドラッグ元の画像がありません。");
             return;
         }
 
-        // ドロップ位置にある装備スロットを探す
-        foreach (Image target in equippedWeaponImages)
+        if (weapon.weaponID < 1)
         {
-            if (target == null)
-                continue;
-
-            RectTransform targetRect =
-                target.GetComponent<RectTransform>();
-
-            if (targetRect == null)
-                continue;
-
-            if (!RectTransformUtility.RectangleContainsScreenPoint(
-                targetRect,
-                eventData.position,
-                eventData.pressEventCamera))
-            {
-                continue;
-            }
-
-            // 武器画像を設定・交換
-            target.sprite = sourceImage.sprite;
-            target.preserveAspect = true;
-            target.enabled = true;
-
-            // 装備した武器の情報を保存
-            EquippedWeaponSlot slot =
-                target.GetComponent<EquippedWeaponSlot>();
-
-            if (slot == null)
-            {
-                slot = target.gameObject
-                    .AddComponent<EquippedWeaponSlot>();
-            }
-
-            slot.SetWeapon(
-                weapon.weaponName,
-                weapon.materiaSlotCount,
-                sourceImage.sprite
-            );
-
-            // 装備した武器に応じてマテリア枠を自動更新
-            if (materiaSlotManager == null)
-            {
-                materiaSlotManager =
-                    FindFirstObjectByType<MateriaSlotManager>();
-            }
-
-            if (materiaSlotManager != null)
-            {
-                materiaSlotManager.ShowSlots(
-                    weapon.materiaSlotCount
-                );
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "マテリア枠を表示できません。"
-                    + " MateriaSlotManagerを確認してください。"
-                );
-            }
-
-            Debug.Log(
-                weapon.weaponName + " を装備しました！"
-                + " マテリア枠数: "
-                + weapon.materiaSlotCount
-            );
-
+            Debug.LogWarning("武器IDが正しくありません。");
             return;
         }
 
-        Debug.Log("装備スロットの上にドロップしてください。");
+        if (materiaSlotManager == null)
+        {
+            materiaSlotManager =
+                FindFirstObjectByType<MateriaSlotManager>();
+        }
+
+        if (materiaSlotManager == null)
+        {
+            Debug.LogError("MateriaSlotManagerがありません。");
+            return;
+        }
+
+        if (wandGridManager == null)
+        {
+            wandGridManager =
+                FindFirstObjectByType<WandGridManager>();
+        }
+
+        if (targetImage == null)
+        {
+            targetImage = GetComponent<Image>();
+        }
+
+        if (targetImage == null)
+        {
+            Debug.LogError("装備枠のImageがありません。");
+            return;
+        }
+
+        int slotCount =
+            BukiCSVManager.GetSlotCount(weapon.weaponID);
+
+        if (slotCount <= 0)
+        {
+            Debug.LogWarning("武器のスロット数が取得できません。");
+            return;
+        }
+
+        EquippedWeaponSlot slot =
+            targetImage.GetComponent<EquippedWeaponSlot>();
+
+        if (slot == null)
+        {
+            slot = targetImage.gameObject
+                .AddComponent<EquippedWeaponSlot>();
+        }
+
+        // 現在装備している杖を解除
+        if (slot.HasWeapon)
+        {
+            materiaSlotManager.UnequipWand(slot.WeaponID);
+            slot.ClearWeapon();
+        }
+
+        // テスト用：ドラッグした杖をWeaponsManagerに登録
+        WeaponsManager.AddWeapon(weapon.weaponID);
+
+        // 登録した杖を選択
+        if (!materiaSlotManager.SelectWand(weapon.weaponID))
+        {
+            Debug.LogError("SelectWandに失敗しました。");
+            return;
+        }
+
+        // 装備枠に画像を設定
+        slot.SetWeapon(
+            weapon.weaponID,
+            weapon.weaponName,
+            slotCount,
+            sourceImage.sprite,
+            sourceImage
+        );
+
+        // 杖のマス目を表示
+        if (wandGridManager != null)
+        {
+            wandGridManager.ShowGrid();
+        }
+
+        Debug.Log("武器装備成功！ ID：" + weapon.weaponID);
     }
 }

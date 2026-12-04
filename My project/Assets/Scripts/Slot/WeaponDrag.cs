@@ -6,7 +6,13 @@ using UnityEngine.EventSystems;
 public class WeaponDrag : MonoBehaviour,
     IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    [Header("武器設定")]
     public string weaponName = "武器";
+
+    [Min(1)]
+    public int weaponID = 1;
+
+    // CSVから枠数を取得するため、現在は使用しない
     public int materiaSlotCount = 3;
 
     private Canvas canvas;
@@ -19,23 +25,35 @@ public class WeaponDrag : MonoBehaviour,
         canvas = GetComponentInParent<Canvas>();
 
         canvasGroup = GetComponent<CanvasGroup>();
+
         if (canvasGroup == null)
+        {
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        }
 
         if (canvas == null)
         {
             Debug.LogError("WeaponDrag：Canvasが見つかりません。");
             enabled = false;
+            return;
         }
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        Debug.Log("武器ドラッグ開始：" + weaponName);
+
+        if (weaponID < 1)
+        {
+            Debug.LogWarning("武器IDが無効です。");
+            return;
+        }
+
         Image source = GetComponent<Image>();
 
         if (source == null || source.sprite == null)
         {
-            Debug.LogWarning("武器画像のSpriteが設定されていません。");
+            Debug.LogWarning("武器画像のSpriteがありません。");
             return;
         }
 
@@ -55,7 +73,8 @@ public class WeaponDrag : MonoBehaviour,
         image.raycastTarget = false;
 
         dragImage = copy.GetComponent<RectTransform>();
-        dragImage.sizeDelta = GetComponent<RectTransform>().rect.size;
+        dragImage.sizeDelta =
+            GetComponent<RectTransform>().rect.size;
 
         canvasGroup.blocksRaycasts = false;
         isDragging = true;
@@ -73,18 +92,32 @@ public class WeaponDrag : MonoBehaviour,
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        Debug.Log(
+            "武器ドラッグ終了。ドロップ先："
+            + (eventData.pointerCurrentRaycast.gameObject != null
+                ? eventData.pointerCurrentRaycast.gameObject.name
+                : "なし")
+        );
+
         if (dragImage != null)
+        {
             Destroy(dragImage.gameObject);
+        }
+
+        dragImage = null;
 
         if (canvasGroup != null)
+        {
             canvasGroup.blocksRaycasts = true;
+        }
 
         isDragging = false;
     }
 
     private void MoveDragImage(PointerEventData eventData)
     {
-        RectTransform canvasRect = canvas.transform as RectTransform;
+        RectTransform canvasRect =
+            canvas.transform as RectTransform;
 
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRect,

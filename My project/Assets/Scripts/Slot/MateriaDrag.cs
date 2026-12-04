@@ -6,7 +6,11 @@ using UnityEngine.EventSystems;
 public class MateriaDrag : MonoBehaviour,
     IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    [Header("マテリア設定")]
     public string materiaName = "マテリア";
+
+    [Min(1)]
+    public int materiaID = 1;
 
     private Canvas canvas;
     private CanvasGroup canvasGroup;
@@ -67,6 +71,12 @@ public class MateriaDrag : MonoBehaviour,
     public void OnBeginDrag(PointerEventData eventData)
     {
         equippedSuccessfully = false;
+
+        if (materiaID < 1)
+        {
+            Debug.LogWarning("MateriaDrag：無効なマテリアIDです。");
+            return;
+        }
 
         Image sourceImage = GetComponent<Image>();
 

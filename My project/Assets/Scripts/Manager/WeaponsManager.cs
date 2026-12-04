@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -13,7 +14,6 @@ public static class WeaponsManager
             wand.whichWand = weaponId;
             weaponList.Add(wand);
         }
-            
     }
 
     static public List<WandData> TakeAll()
@@ -25,12 +25,11 @@ public static class WeaponsManager
 
     public static void AllSettingsWeapon(List<WandData> list)
     {
-        if(list == null)
-        {
-            return;
-        }
+        if (list == null) return;
+
         weaponList.Clear();
-        foreach(WandData wand in list)
+
+        foreach (WandData wand in list)
         {
             weaponList.Add(wand);
         }
