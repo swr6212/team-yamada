@@ -4877,7 +4877,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   resultUI: {fileID: 790685422}
-  titleSceneName: ShopScene
+  titleSceneName: WaitingRoom
   scoreText: {fileID: 1795146945}
   defeatedEnemiesText: {fileID: 1404753966}
   elapsedTimeText: {fileID: 72672127}
