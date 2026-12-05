@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -18,91 +19,67 @@ public class WeaponDropArea : MonoBehaviour, IDropHandler
     {
         targetImage = GetComponent<Image>();
 
-        if (targetImage == null)
-        {
-            Debug.LogError("WeaponDropArea：装備枠にImageがありません！");
-        }
-
         if (materiaSlotManager == null)
-        {
             materiaSlotManager = FindFirstObjectByType<MateriaSlotManager>();
-        }
 
         if (wandGridManager == null)
-        {
             wandGridManager = FindFirstObjectByType<WandGridManager>();
-        }
 
-        if (wandGridManager != null)
-        {
-            wandGridManager.HideGrid();
-        }
-
-        Debug.Log("WeaponDropArea起動");
+        Debug.Log("WeaponDropArea 起動");
     }
 
     public void OnDrop(PointerEventData eventData)
     {
-        Debug.Log("WeaponDropArea：OnDrop");
+        Debug.Log("WeaponDropArea：ドロップ検知");
 
         if (eventData.pointerDrag == null)
+        {
+            Debug.LogWarning("ドラッグ元がありません");
             return;
+        }
 
         WeaponDrag weapon =
             eventData.pointerDrag.GetComponent<WeaponDrag>();
 
         if (weapon == null)
+        {
+            Debug.LogWarning("WeaponDragが見つかりません");
             return;
+        }
 
         Image sourceImage = weapon.GetComponent<Image>();
 
         if (sourceImage == null || sourceImage.sprite == null)
         {
-            Debug.LogWarning("ドラッグ元の画像がありません。");
+            Debug.LogWarning("武器画像またはSpriteがありません");
             return;
-        }
-
-        if (weapon.weaponID < 1)
-        {
-            Debug.LogWarning("武器IDが正しくありません。");
-            return;
-        }
-
-        if (materiaSlotManager == null)
-        {
-            materiaSlotManager =
-                FindFirstObjectByType<MateriaSlotManager>();
-        }
-
-        if (materiaSlotManager == null)
-        {
-            Debug.LogError("MateriaSlotManagerがありません。");
-            return;
-        }
-
-        if (wandGridManager == null)
-        {
-            wandGridManager =
-                FindFirstObjectByType<WandGridManager>();
         }
 
         if (targetImage == null)
-        {
             targetImage = GetComponent<Image>();
-        }
 
         if (targetImage == null)
         {
-            Debug.LogError("装備枠のImageがありません。");
+            Debug.LogError("装備枠にImageがありません");
             return;
         }
 
-        int slotCount =
-            BukiCSVManager.GetSlotCount(weapon.weaponID);
+        if (materiaSlotManager == null)
+            materiaSlotManager = FindFirstObjectByType<MateriaSlotManager>();
+
+        if (materiaSlotManager == null)
+        {
+            Debug.LogError("MateriaSlotManagerが見つかりません");
+            return;
+        }
+
+        int slotCount = BukiCSVManager.GetSlotCount(weapon.weaponID);
+
+        Debug.Log("取得した武器スロット数：" + slotCount);
 
         if (slotCount <= 0)
         {
-            Debug.LogWarning("武器のスロット数が取得できません。");
+            Debug.LogError("CSVからスロット数を取得できません");
             return;
         }
 
@@ -110,29 +87,24 @@ public class WeaponDropArea : MonoBehaviour, IDropHandler
             targetImage.GetComponent<EquippedWeaponSlot>();
 
         if (slot == null)
-        {
-            slot = targetImage.gameObject
-                .AddComponent<EquippedWeaponSlot>();
-        }
+            slot = targetImage.gameObject.AddComponent<EquippedWeaponSlot>();
 
-        // 現在装備している杖を解除
+        // 既存装備を解除
         if (slot.HasWeapon)
         {
             materiaSlotManager.UnequipWand(slot.WeaponID);
             slot.ClearWeapon();
         }
 
-        // テスト用：ドラッグした杖をWeaponsManagerに登録
+        // 現在のテスト用登録処理は維持
         WeaponsManager.AddWeapon(weapon.weaponID);
 
-        // 登録した杖を選択
         if (!materiaSlotManager.SelectWand(weapon.weaponID))
         {
             Debug.LogError("SelectWandに失敗しました。");
             return;
         }
 
-        // 装備枠に画像を設定
         slot.SetWeapon(
             weapon.weaponID,
             weapon.weaponName,
@@ -141,11 +113,17 @@ public class WeaponDropArea : MonoBehaviour, IDropHandler
             sourceImage
         );
 
-        // 杖のマス目を表示
-        if (wandGridManager != null)
+        if (!slot.HasWeapon)
         {
-            wandGridManager.ShowGrid();
+            Debug.LogError("装備画像の設定に失敗しました");
+            return;
         }
+
+        if (wandGridManager == null)
+            wandGridManager = FindFirstObjectByType<WandGridManager>();
+
+        if (wandGridManager != null)
+            wandGridManager.ShowGrid();
 
         Debug.Log("武器装備成功！ ID：" + weapon.weaponID);
     }

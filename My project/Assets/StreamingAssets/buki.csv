@@ -1,0 +1,7 @@
+﻿ID,攻撃力,スロット数,特殊能力,特殊能力数値
+1,15,2,power,10
+2,20,2,attack speed,0.1
+3,30,3,power,50
+4,40,3,attack speed,0.2
+5,60,4,power,100
+6,60,4,attack speed,0.5

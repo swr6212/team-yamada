@@ -5,7 +5,7 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/WaitingRoom.unity
     guid: 5d831b12e783ba64cb271ac210ebf567
+  - enabled: 1
+    path: Assets/Scenes/skill Scene.unity
+    guid: 5a3cb1f9c3bec464292055cb086faf9c
   - enabled: 1
     path: Assets/Scenes/MainGameScene.unity
     guid: 192b6005b70c2264683ce66888dd9afa
