@@ -1292,34 +1292,34 @@ MonoBehaviour:
   - waveDuration: 5
     spawnInterval: 1
     enemyMinRate: 1
-    enemyMaxRate: 5
+    enemyMaxRate: 1
     enemyDatas:
     - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      enemyPrefab: {fileID: 4057440444416561056, guid: e4555d633fa7c3b44a48461330ea9c1c, type: 3}
       appearanceWeight: 100
   - waveDuration: 5
     spawnInterval: 1
     enemyMinRate: 1
-    enemyMaxRate: 5
+    enemyMaxRate: 1
     enemyDatas:
     - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      enemyPrefab: {fileID: 4057440444416561056, guid: e4555d633fa7c3b44a48461330ea9c1c, type: 3}
       appearanceWeight: 100
   - waveDuration: 5
     spawnInterval: 1
     enemyMinRate: 1
-    enemyMaxRate: 5
+    enemyMaxRate: 1
     enemyDatas:
     - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      enemyPrefab: {fileID: 4057440444416561056, guid: e4555d633fa7c3b44a48461330ea9c1c, type: 3}
       appearanceWeight: 100
   - waveDuration: 5
     spawnInterval: 1
     enemyMinRate: 1
-    enemyMaxRate: 5
+    enemyMaxRate: 1
     enemyDatas:
     - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      enemyPrefab: {fileID: 561655973673285227, guid: 500d0c3bf2e07e242b7ea99541ae850c, type: 3}
       appearanceWeight: 100
   gameManager: {fileID: 1642470494}
   waveText: {fileID: 888957119}
