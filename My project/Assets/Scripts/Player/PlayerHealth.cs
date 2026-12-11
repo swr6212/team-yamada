@@ -9,7 +9,12 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     List<PlayerStatus> playerStatusList;
     private int oldMaxHp = 0;
+    static public event System.Action<int,int> OnHpChanged;
 
+    void Start()
+    {
+        OnHpChanged?.Invoke(nowHp,maxHp);
+    }
     void Awake()
     {
         if(csv == null)
@@ -37,7 +42,8 @@ public class PlayerHealth : MonoBehaviour
         {
             return;
         }
-        nowHp -= damage;   
+        nowHp -= damage;
+        OnHpChanged?.Invoke(Mathf.Max(0,nowHp), maxHp);
         if (nowHp <= 0)
         {
             gameManager.ShowResult();
@@ -60,6 +66,8 @@ public class PlayerHealth : MonoBehaviour
         }
         maxHp = playerStatusList[playerLevel - 1].hp;
         nowHp += maxHp - oldMaxHp;
+        OnHpChanged?.Invoke(nowHp, maxHp);
+
     }
 
     void OnEnable()
