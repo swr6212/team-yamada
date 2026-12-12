@@ -146,7 +146,7 @@ Material:
     - _AlphaTransitionMapRandomRowCoord: 0
     - _AlphaTransitionMapRandomRowSelectionEnabled: 0
     - _AlphaTransitionMapRotation: 0
-    - _AlphaTransitionMapRotationCoord: 11
+    - _AlphaTransitionMapRotationCoord: 0
     - _AlphaTransitionMapRowCount: 1
     - _AlphaTransitionMapSecondTextureChannelsX: 0
     - _AlphaTransitionMapSecondTextureMapMode: 0
