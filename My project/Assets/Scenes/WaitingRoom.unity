@@ -495,6 +495,7 @@ GameObject:
   - component: {fileID: 155192644}
   - component: {fileID: 155192643}
   - component: {fileID: 155192642}
+  - component: {fileID: 155192646}
   m_Layer: 5
   m_Name: MenuPanel
   m_TagString: Untagged
@@ -587,6 +588,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &155192646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 155192641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19d723a95cf0c9448674e9c216ff30f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuStatusDisplay
+  levelText: {fileID: 872105448}
+  attackText: {fileID: 270647887}
+  attackSpeedText: {fileID: 278357348}
+  hpSlider: {fileID: 259302326}
+  expSlider: {fileID: 923565594}
+  hpText: {fileID: 1805924843}
+  expText: {fileID: 2111920411}
 --- !u!1 &170301388
 GameObject:
   m_ObjectHideFlags: 0
