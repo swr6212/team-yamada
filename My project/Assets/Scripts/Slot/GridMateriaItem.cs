@@ -12,6 +12,13 @@ public class GridMateriaItem : MonoBehaviour,
     IBeginDragHandler, IDragHandler, IEndDragHandler,
     IPointerClickHandler
 {
+    [Header("マテリアID")]
+    [SerializeField, Min(1)]
+    private int wordsID = 1;
+
+    public int WordsID => wordsID;
+    public bool WasPlaced => wasPlaced;
+
     [Header("マテリアの形状")]
     [SerializeField]
     private List<Vector2Int> shape = new List<Vector2Int>()
@@ -40,7 +47,7 @@ public class GridMateriaItem : MonoBehaviour,
     private Vector2 inventoryAnchorMax;
     private Vector2 inventoryPivot;
 
-    // ドラッグ情報
+    // ドラッグ開始時の情報
     private Transform originalParent;
     private Vector2 originalPosition;
     private Vector2 originalSizeDelta;
@@ -49,6 +56,7 @@ public class GridMateriaItem : MonoBehaviour,
     private Vector2 originalPivot;
 
     private Vector2 dragOffset;
+
     private bool wasPlaced;
     private Vector2Int originalCell;
     private bool isDragging;
@@ -69,6 +77,7 @@ public class GridMateriaItem : MonoBehaviour,
         if (canvas != null)
             canvasRect = canvas.transform as RectTransform;
 
+        // 在庫の元の位置を保存
         inventoryParent = transform.parent;
         inventoryPosition = rectTransform.anchoredPosition;
         inventorySizeDelta = rectTransform.sizeDelta;
@@ -85,6 +94,13 @@ public class GridMateriaItem : MonoBehaviour,
 
         NormalizeShape();
         RefreshShapeVisuals();
+
+        if (wordsID < 1)
+        {
+            Debug.LogError(
+                "GridMateriaItem：Words IDが設定されていません。" + name
+            );
+        }
     }
 
     // ドラッグ開始
@@ -101,7 +117,9 @@ public class GridMateriaItem : MonoBehaviour,
 
         if (gridManager == null || canvasRect == null)
         {
-            Debug.LogError("GridMateriaItem：ManagerまたはCanvasが見つかりません。");
+            Debug.LogError(
+                "GridMateriaItem：ManagerまたはCanvasが見つかりません。"
+            );
             return;
         }
 
@@ -112,30 +130,36 @@ public class GridMateriaItem : MonoBehaviour,
         originalAnchorMax = rectTransform.anchorMax;
         originalPivot = rectTransform.pivot;
 
+        // 杖のマス目に置かれていたか確認
         wasPlaced = originalParent == gridManager.GridRoot;
 
         if (wasPlaced)
         {
             originalCell = new Vector2Int(
-                Mathf.RoundToInt(originalPosition.x / gridManager.CellSize),
-                Mathf.RoundToInt(-originalPosition.y / gridManager.CellSize)
+                Mathf.RoundToInt(
+                    originalPosition.x / gridManager.CellSize
+                ),
+                Mathf.RoundToInt(
+                    -originalPosition.y / gridManager.CellSize
+                )
             );
 
+            // ドラッグ中だけ占有状態を解除
             gridManager.RemoveItem(this);
         }
 
-        // マテリアの左上のワールド座標を保存
+        // マテリア左上のワールド座標
         Vector3 topLeftWorld = rectTransform.TransformPoint(
             new Vector3(
                 -rectTransform.rect.width * rectTransform.pivot.x,
-                rectTransform.rect.height * (1f - rectTransform.pivot.y),
+                rectTransform.rect.height *
+                    (1f - rectTransform.pivot.y),
                 0f
             )
         );
 
         transform.SetParent(canvas.transform, true);
 
-        // ドラッグ中は左上を基準にする
         rectTransform.anchorMin = new Vector2(0f, 1f);
         rectTransform.anchorMax = new Vector2(0f, 1f);
         rectTransform.pivot = new Vector2(0f, 1f);
@@ -147,10 +171,12 @@ public class GridMateriaItem : MonoBehaviour,
             eventData.pressEventCamera,
             out Vector2 pointerLocal))
         {
-            dragOffset = pointerLocal - (Vector2)rectTransform.localPosition;
+            dragOffset =
+                pointerLocal - (Vector2)rectTransform.localPosition;
         }
 
         canvasGroup.blocksRaycasts = false;
+
         isDragging = true;
         currentDraggingItem = this;
 
@@ -172,11 +198,11 @@ public class GridMateriaItem : MonoBehaviour,
             rectTransform.localPosition = pointerLocal - dragOffset;
         }
 
-        // マテリア左上の位置を使ってプレビュー
-        Vector2 topLeftScreen = RectTransformUtility.WorldToScreenPoint(
-            eventData.pressEventCamera,
-            rectTransform.position
-        );
+        Vector2 topLeftScreen =
+            RectTransformUtility.WorldToScreenPoint(
+                eventData.pressEventCamera,
+                rectTransform.position
+            );
 
         gridManager.UpdatePlacementPreview(
             this,
@@ -185,7 +211,7 @@ public class GridMateriaItem : MonoBehaviour,
         );
     }
 
-    // 新Input System：Rキーで回転
+    // Rキーで90度回転
     private void Update()
     {
         if (!isDragging)
@@ -196,19 +222,21 @@ public class GridMateriaItem : MonoBehaviour,
         {
             RotateShape();
 
-            Vector2 topLeftScreen = RectTransformUtility.WorldToScreenPoint(
+            Camera cam =
                 canvas.renderMode == RenderMode.ScreenSpaceOverlay
                     ? null
-                    : canvas.worldCamera,
-                rectTransform.position
-            );
+                    : canvas.worldCamera;
+
+            Vector2 topLeftScreen =
+                RectTransformUtility.WorldToScreenPoint(
+                    cam,
+                    rectTransform.position
+                );
 
             gridManager.UpdatePlacementPreview(
                 this,
                 topLeftScreen,
-                canvas.renderMode == RenderMode.ScreenSpaceOverlay
-                    ? null
-                    : canvas.worldCamera
+                cam
             );
         }
     }
@@ -225,10 +253,11 @@ public class GridMateriaItem : MonoBehaviour,
 
         gridManager.ClearPreview();
 
-        Vector2 topLeftScreen = RectTransformUtility.WorldToScreenPoint(
-            eventData.pressEventCamera,
-            rectTransform.position
-        );
+        Vector2 topLeftScreen =
+            RectTransformUtility.WorldToScreenPoint(
+                eventData.pressEventCamera,
+                rectTransform.position
+            );
 
         bool placed = gridManager.TryPlace(
             this,
@@ -240,16 +269,21 @@ public class GridMateriaItem : MonoBehaviour,
         {
             if (wasPlaced)
             {
-                gridManager.RestorePlacement(this, originalCell);
+                // もともと装着済みなら元の位置に戻す
+                gridManager.RestorePlacement(
+                    this,
+                    originalCell
+                );
             }
             else
             {
+                // 新規装着失敗なら在庫位置に戻す
                 RestoreOriginalPosition();
             }
         }
     }
 
-    // 元の位置に戻す
+    // ドラッグ失敗時に元の位置へ戻す
     private void RestoreOriginalPosition()
     {
         transform.SetParent(originalParent, false);
@@ -279,6 +313,7 @@ public class GridMateriaItem : MonoBehaviour,
             return;
 
         gridManager.RemoveItem(this);
+
         ReturnToInventory();
 
         Debug.Log("マテリアを取り外しました：" + name);
@@ -289,8 +324,20 @@ public class GridMateriaItem : MonoBehaviour,
     {
         if (inventoryParent == null)
         {
-            Debug.LogWarning("マテリアの元の在庫位置が見つかりません：" + name);
+            Debug.LogWarning(
+                "マテリアの元の在庫位置が見つかりません：" + name
+            );
             return;
+        }
+
+        // 杖に装着されていたものだけ所持数を返却
+        if (wasPlaced)
+        {
+            WordsManager.AddWords(wordsID, 1);
+
+            Debug.Log(
+                "マテリアを1個返却しました。ID：" + wordsID
+            );
         }
 
         if (gridManager != null)
@@ -317,6 +364,7 @@ public class GridMateriaItem : MonoBehaviour,
 
         canvasGroup.blocksRaycasts = true;
 
+        // 二重返却を防止
         wasPlaced = false;
         isDragging = false;
 
@@ -334,7 +382,11 @@ public class GridMateriaItem : MonoBehaviour,
         for (int i = 0; i < shape.Count; i++)
         {
             Vector2Int old = shape[i];
-            shape[i] = new Vector2Int(old.y, -old.x);
+
+            shape[i] = new Vector2Int(
+                old.y,
+                -old.x
+            );
         }
 
         NormalizeShape();
@@ -356,7 +408,9 @@ public class GridMateriaItem : MonoBehaviour,
         }
 
         for (int i = 0; i < shape.Count; i++)
+        {
             shape[i] -= new Vector2Int(minX, minY);
+        }
     }
 
     // マテリアの形状を表示
@@ -406,13 +460,17 @@ public class GridMateriaItem : MonoBehaviour,
 
             visual.transform.SetParent(rectTransform, false);
 
-            RectTransform rect = visual.GetComponent<RectTransform>();
+            RectTransform rect =
+                visual.GetComponent<RectTransform>();
 
             rect.anchorMin = new Vector2(0f, 1f);
             rect.anchorMax = new Vector2(0f, 1f);
             rect.pivot = new Vector2(0f, 1f);
 
-            rect.sizeDelta = new Vector2(size - 4f, size - 4f);
+            rect.sizeDelta = new Vector2(
+                size - 4f,
+                size - 4f
+            );
 
             rect.anchoredPosition = new Vector2(
                 cell.x * size + 2f,
@@ -420,6 +478,7 @@ public class GridMateriaItem : MonoBehaviour,
             );
 
             Image image = visual.GetComponent<Image>();
+
             image.color = materiaColor;
             image.sprite = rootImage.sprite;
             image.preserveAspect = true;
@@ -427,6 +486,7 @@ public class GridMateriaItem : MonoBehaviour,
         }
     }
 
+    // 配置成功時に呼ぶ
     public void SetPlaced(Vector2Int cell)
     {
         originalCell = cell;
@@ -437,6 +497,8 @@ public class GridMateriaItem : MonoBehaviour,
     public static void RotateCurrent()
     {
         if (currentDraggingItem != null)
+        {
             currentDraggingItem.RotateShape();
+        }
     }
 }
