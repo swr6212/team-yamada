@@ -127,7 +127,20 @@ public static class PlayerData
         }
         return expList[level - 1].hp;
     }
-    
+
+    public static int MaxHp()
+    {
+        if(expList == null)
+        {
+            return 0;
+        }
+        if(level < 1 || level > expList.Count)
+        {
+            return 0;
+        }
+        return expList[level - 1].hp;
+    }
+
     public static int NowAttack()
     {
         if(expList == null)
