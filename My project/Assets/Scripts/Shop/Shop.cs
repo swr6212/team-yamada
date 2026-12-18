@@ -6,9 +6,6 @@ using System.Collections.Generic;
 public class Shop : MonoBehaviour
 {
 
-    [Header("CSVファイルの設定（Resourcesフォルダ内の名前）")]
-    [SerializeField] private string csvFileName = "Items";
-
     [Header("UIパネルの紐づけ")]
     [SerializeField] private GameObject ShopPanel;
     [SerializeField] private GameObject YesNoPanel;
@@ -17,77 +14,30 @@ public class Shop : MonoBehaviour
     [SerializeField] private Text confirmNameText;
     [SerializeField] private Text confirmPriceText;
 
-    [Header("アイテムランダム配置野設定")]
-    [SerializeField] private Transform itemContainer; //「Item」オブジェクトを紐づける
-    [SerializeField] private int displayCount = 6; //画面に表示するアイテム数
+    [Header("アイテムランダム配置の設定")]
+    [SerializeField] private Transform itemContainer;
+    [SerializeField] private int displayCount = 3; // 3種類の間は3、増えたら6に変更
 
-    
-
-    private Dictionary<int, ItemData> itemDatabase = new Dictionary<int, ItemData>();
     private ShopItem selectedItem;
-
-    // 元のCSV（6列）に合わせたデータ構造
-    private class ItemData
-    {
-        public int id;
-        public int attack;
-        public int burn;
-        public int bonus;
-        public int speedDown;
-        public float duration;
-    }
 
     private void Start()
     {
-        LoadCSV();
-        ApplyDataToItems();
+        // ゲーム開始時に、前回保存された重複回数があれば復元してCSVを再読み込みする
+        LoadSavedStacks();
     }
 
-    // 元の6列のCSVを読み込む
-    private void LoadCSV()
-    {
-        TextAsset csvFile = Resources.Load<TextAsset>(csvFileName);
-        if (csvFile == null)
-        {
-            Debug.LogError($"CSVファイル '{csvFileName}' が Resources フォルダに見つかりません！");
-            return;
-        }
-
-        string[] lines = csvFile.text.Split(new[] { '\r', '\n' }, System.StringSplitOptions.RemoveEmptyEntries);
-
-        for (int i = 1; i < lines.Length; i++)
-        {
-            string[] values = lines[i].Split(',');
-            if (values.Length < 6) continue;
-            ItemData data = new ItemData();
-            int.TryParse(values[0], out data.id);
-            int.TryParse(values[1], out data.attack);
-            int.TryParse(values[2], out data.burn);
-            int.TryParse(values[3], out data.bonus);
-            int.TryParse(values[4].Replace("%", ""), out data.speedDown);
-            float.TryParse(values[5], out data.duration);
-
-
-            itemDatabase[data.id] = data;
-        }
-    }
-
-    // 各アイテムボタンにCSVの数値をセットする
-    private void ApplyDataToItems()
+    // 保存済みの重複回数を各ShopItemに反映
+    private void LoadSavedStacks()
     {
         if (itemContainer == null) return;
 
         ShopItem[] items = itemContainer.GetComponentsInChildren<ShopItem>(true);
         foreach (ShopItem item in items)
         {
-            if (itemDatabase.TryGetValue(item.itemId, out ItemData data))
-            {
-                item.attackPower = data.attack;
-                item.burnDamage = data.burn;
-                item.bonusDamage = data.bonus;
-                item.speedDownPercent = data.speedDown;
-                item.duration = data.duration;
-            }
+            // 保存されていなければ初期値の 1 を使う
+            int savedStack = PlayerPrefs.GetInt($"Item_{item.itemId}_Stack", 1);
+            item.stackCount = Mathf.Clamp(savedStack, 1, 15);
+            item.LoadDataFromCSV();
         }
     }
 
@@ -166,15 +116,24 @@ public class Shop : MonoBehaviour
 
     private void ApplyItemEffect(ShopItem item)
     {
-        PlayerPrefs.SetInt("Equipped_ElementID", item.itemId);
-        PlayerPrefs.SetInt("Element_Attack", item.attackPower);
-        PlayerPrefs.SetInt("Element_BurnDamage", item.burnDamage);
-        PlayerPrefs.SetInt("Element_BonusDamage", item.bonusDamage);
-        PlayerPrefs.SetInt("Element_SpeedDown", item.speedDownPercent);
-        PlayerPrefs.SetFloat("Element_Duration", item.duration);
-        PlayerPrefs.Save();
+        // 1. 現在の重複回数（stackCount）に対応するCSVの数値を確実に読み込む
+        item.LoadDataFromCSV();
 
-        Debug.Log($"属性「{item.itemName}」(ID:{item.itemId}) を選択！ 攻撃:{item.attackPower}, 燃焼:{item.burnDamage}, 追加:{item.bonusDamage}, 減速:{item.speedDownPercent}%, 時間:{item.duration}秒");
+        // 2. 効果値と重複回数を PlayerPrefs に保存（別シーンで使えるようにする）
+        PlayerPrefs.SetFloat($"Ability_{item.itemId}_Value", item.abilityValue);
+        PlayerPrefs.SetInt($"Item_{item.itemId}_Stack", item.stackCount);
+
+        Debug.Log($"「{item.itemName}」(ID:{item.itemId}) 重複{item.stackCount}回目を購入！ 効果値: {item.abilityValue}");
+
+        // 3. 次回の購入に備えて重複回数を +1 する（最大15回）
+        if (item.stackCount < 15)
+        {
+            item.stackCount++;
+            item.LoadDataFromCSV(); // 次回用の数値に更新しておく
+        }
+
+        PlayerPrefs.SetInt($"Item_{item.itemId}_NextStack", item.stackCount);
+        PlayerPrefs.Save();
     }
 
     public void ChangeScene()
