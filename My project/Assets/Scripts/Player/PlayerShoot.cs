@@ -6,7 +6,6 @@ public class PlayerShoot : MonoBehaviour
 {
     [SerializeField] private GameObject bullet;
     [SerializeField] private Transform firePoint;
-    [SerializeField] private float fireInterval = 0.5f;
     [SerializeField] private TextAsset csv;
     [SerializeField] private List<PlayerStatus> playerStatusList;
     private float fireTimer = 0;
@@ -28,7 +27,7 @@ public class PlayerShoot : MonoBehaviour
     void Update()
     {
         fireTimer += Time.deltaTime;
-        if (fireTimer >= fireInterval)
+        if (fireTimer >= PlayerData.FireInterval)
         {
             Shoot();
             fireTimer = 0;

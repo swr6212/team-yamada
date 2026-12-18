@@ -9,4 +9,5 @@ public class WaveData
     public int enemyMinRate; // 敵の最小出現数
     public int enemyMaxRate; // 敵の最大出現数
     public List<EnemyData> enemyDatas; // 敵のデータリスト
+    public int maxSpawnRows; // 最大出現列数
 }

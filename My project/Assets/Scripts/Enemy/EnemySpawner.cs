@@ -15,6 +15,7 @@ public class EnemySpawner : MonoBehaviour
     private int currentWave = 0;
     private float waveTimer;
     private float spawnTimer;
+    int spawnedRows = 0;//o‚µ‚½”
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -41,11 +42,14 @@ public class EnemySpawner : MonoBehaviour
             }
             ShowWaveText();
             waveTimer = 0;
+            spawnedRows = 0;
+            spawnTimer = 0;
         }
         spawnTimer += Time.deltaTime;
-        if(spawnTimer >= waveData.spawnInterval)
+        if(spawnTimer >= waveData.spawnInterval && (waveData.maxSpawnRows <= 0 || spawnedRows < waveData.maxSpawnRows))
         {
             SpawnRow(waveData);
+            spawnedRows++;
             spawnTimer = 0;
         }
     }

@@ -9,6 +9,8 @@ public static class PlayerData
     private static int exp = 0;
     private static List<PlayerStatus> expList;
     public static event System.Action OnLevelUp;
+    public static event System.Action<int, int> OnExpChanged;
+    public const float FireInterval = 1.0f;
 
     public static int Money
     {
@@ -51,6 +53,7 @@ public static class PlayerData
             level++;
             OnLevelUp?.Invoke();
         }
+        OnExpChanged?.Invoke(exp, NextLevelExp());
     }
 
     public static bool TrySpend(int amount)
@@ -98,4 +101,57 @@ public static class PlayerData
         PlayerData.level = level;
         PlayerData.exp = exp;
     }
+
+    public static int NextLevelExp()
+    {
+        if(expList == null)
+        {
+            return 0;
+        }
+        if(level < 1 || level > expList.Count)
+        {
+            return 0;
+        }
+        return expList[level - 1].needExp;
+    }
+
+    public static int NowHp()
+    {
+        if(expList == null)
+        {
+            return 0;
+        }
+        if(level < 1 || level > expList.Count)
+        {
+            return 0;
+        }
+        return expList[level - 1].hp;
+    }
+
+    public static int MaxHp()
+    {
+        if(expList == null)
+        {
+            return 0;
+        }
+        if(level < 1 || level > expList.Count)
+        {
+            return 0;
+        }
+        return expList[level - 1].hp;
+    }
+
+    public static int NowAttack()
+    {
+        if(expList == null)
+        {
+            return 0;
+        }
+        if(level < 1 || level > expList.Count)
+        {
+            return 0;
+        }
+        return expList[level - 1].attack;
+    }
+
 }
