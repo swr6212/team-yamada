@@ -1,17 +1,14 @@
 
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
 
-public class WeaponDropArea : MonoBehaviour, IDropHandler
+public class WeaponDropArea : MonoBehaviour
 {
-    [Header("マテリアスロット管理")]
-    [SerializeField]
-    private MateriaSlotManager materiaSlotManager;
+    [Header("マテリア管理")]
+    [SerializeField] private MateriaSlotManager materiaSlotManager;
 
     [Header("杖のマス目管理")]
-    [SerializeField]
-    private WandGridManager wandGridManager;
+    [SerializeField] private WandGridManager wandGridManager;
 
     private Image targetImage;
 
@@ -24,28 +21,12 @@ public class WeaponDropArea : MonoBehaviour, IDropHandler
 
         if (wandGridManager == null)
             wandGridManager = FindFirstObjectByType<WandGridManager>();
-
-        Debug.Log("WeaponDropArea 起動");
     }
 
-    public void OnDrop(PointerEventData eventData)
+    public void EquipWeapon(WeaponItemData weapon)
     {
-        Debug.Log("WeaponDropArea：ドロップ検知");
-
-        if (eventData.pointerDrag == null)
-        {
-            Debug.LogWarning("ドラッグ元がありません");
-            return;
-        }
-
-        WeaponDrag weapon =
-            eventData.pointerDrag.GetComponent<WeaponDrag>();
-
         if (weapon == null)
-        {
-            Debug.LogWarning("WeaponDragが見つかりません");
             return;
-        }
 
         Image sourceImage = weapon.GetComponent<Image>();
 
@@ -60,7 +41,7 @@ public class WeaponDropArea : MonoBehaviour, IDropHandler
 
         if (targetImage == null)
         {
-            Debug.LogError("装備枠にImageがありません");
+            Debug.LogError("装備先のImageがありません");
             return;
         }
 
@@ -75,8 +56,6 @@ public class WeaponDropArea : MonoBehaviour, IDropHandler
 
         int slotCount = BukiCSVManager.GetSlotCount(weapon.weaponID);
 
-        Debug.Log("取得した武器スロット数：" + slotCount);
-
         if (slotCount <= 0)
         {
             Debug.LogError("CSVからスロット数を取得できません");
@@ -89,22 +68,24 @@ public class WeaponDropArea : MonoBehaviour, IDropHandler
         if (slot == null)
             slot = targetImage.gameObject.AddComponent<EquippedWeaponSlot>();
 
-        // 既存装備を解除
+        // ① 武器を所持リストに登録
+        WeaponsManager.AddWeapon(weapon.weaponID);
+
+        // ② 登録した武器を選択
+        if (!materiaSlotManager.SelectWand(weapon.weaponID))
+        {
+            Debug.LogError("SelectWandに失敗しました");
+            return;
+        }
+
+        // ③ 現在の装備を解除
         if (slot.HasWeapon)
         {
             materiaSlotManager.UnequipWand(slot.WeaponID);
             slot.ClearWeapon();
         }
 
-        // 現在のテスト用登録処理は維持
-        WeaponsManager.AddWeapon(weapon.weaponID);
-
-        if (!materiaSlotManager.SelectWand(weapon.weaponID))
-        {
-            Debug.LogError("SelectWandに失敗しました。");
-            return;
-        }
-
+        // ④ 装備画像を設定
         slot.SetWeapon(
             weapon.weaponID,
             weapon.weaponName,
