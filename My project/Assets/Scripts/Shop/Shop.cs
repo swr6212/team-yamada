@@ -34,9 +34,10 @@ public class Shop : MonoBehaviour
         ShopItem[] items = itemContainer.GetComponentsInChildren<ShopItem>(true);
         foreach (ShopItem item in items)
         {
-            // 保存されていなければ初期値の 1 を使う
-            int savedStack = PlayerPrefs.GetInt($"Item_{item.itemId}_Stack", 1);
-            item.stackCount = Mathf.Clamp(savedStack, 1, 15);
+            // 保存されていなければ初期値の 0を使う
+            int savedStack = PlayerPrefs.GetInt($"Item_{item.itemId}_Count", 0);
+            item.stackCount = Mathf.Clamp(savedStack, 0, 99);
+            item.UpdateCountUI();
             item.LoadDataFromCSV();
         }
     }
@@ -116,24 +117,31 @@ public class Shop : MonoBehaviour
 
     private void ApplyItemEffect(ShopItem item)
     {
-        // 1. 現在の重複回数（stackCount）に対応するCSVの数値を確実に読み込む
-        item.LoadDataFromCSV();
-
-        // 2. 効果値と重複回数を PlayerPrefs に保存（別シーンで使えるようにする）
-        PlayerPrefs.SetFloat($"Ability_{item.itemId}_Value", item.abilityValue);
-        PlayerPrefs.SetInt($"Item_{item.itemId}_Stack", item.stackCount);
-
-        Debug.Log($"「{item.itemName}」(ID:{item.itemId}) 重複{item.stackCount}回目を購入！ 効果値: {item.abilityValue}");
-
-        // 3. 次回の購入に備えて重複回数を +1 する（最大15回）
-        if (item.stackCount < 15)
+        // すでに99個持っている場合は増やさない
+        if (item.ownedCount >= 99)
         {
-            item.stackCount++;
-            item.LoadDataFromCSV(); // 次回用の数値に更新しておく
+            Debug.Log($"「{item.itemName}」は最大所持数（99）に達しています。");
+            return;
         }
 
-        PlayerPrefs.SetInt($"Item_{item.itemId}_NextStack", item.stackCount);
+        // 1. 今回の購入分のCSV数値を読み込む
+        item.LoadDataFromCSV();
+
+        // 2. 所持数を +1 する（最大99）
+        item.ownedCount = Mathf.Clamp(item.ownedCount + 1, 0, 99);
+
+        // 3. 右上のUI表示を即座に更新する
+        item.UpdateCountUI();
+
+        // 4. 効果値と所持数を保存する
+        PlayerPrefs.SetFloat($"Ability_{item.itemId}_Value", item.abilityValue);
+        PlayerPrefs.SetInt($"Item_{item.itemId}_Count", item.ownedCount);
         PlayerPrefs.Save();
+
+        Debug.Log($"「{item.itemName}」(ID:{item.itemId}) を購入！ 現在の所持数: {item.ownedCount} / 効果値: {item.abilityValue}");
+
+        // 5. 次回の購入に備えてCSV数値を更新しておく
+        item.LoadDataFromCSV();
     }
 
     public void ChangeScene()

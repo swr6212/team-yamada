@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class ShopItem : MonoBehaviour
 {
@@ -9,6 +10,11 @@ public class ShopItem : MonoBehaviour
     [Range(1, 15)]
     public int stackCount = 1; //重複回数（1～15回目）
 
+    [Header("所持数とUI設定")]
+    [Range(0, 99)]
+    public int ownedCount = 0;      // 所持数（初期値0、最大99）
+    public TMP_Text countText;      // Text (TMP) を紐づけられるように変更
+
 
     [Header("CSVから自動で読み込まれる数値")]
     public float abilityValue;  //該当する重複回数の数値（少数があるからfloat型）
@@ -18,7 +24,17 @@ public class ShopItem : MonoBehaviour
 
     void Start()
     {
+        UpdateCountUI();
         LoadDataFromCSV();
+    }
+
+    // 右上の所持数UIを更新する
+    public void UpdateCountUI()
+    {
+        if (countText != null)
+        {
+            countText.text = ownedCount.ToString();
+        }
     }
 
     public void LoadDataFromCSV()
@@ -33,6 +49,10 @@ public class ShopItem : MonoBehaviour
 
         //行ごとに分割
         string[] lines = csvFile.text.Split('\n');
+
+        // 次に買うとき（ownedCount + 1回目、最大15回目まで）のCSV列を参照する
+        int targetStack = Mathf.Clamp(ownedCount + 1, 1, 15);
+
 
         //1行目（インデックス０）はヘッダ－，2行目（インデックス１）からループ
         for (int i = 1; i < lines.Length; i++)
@@ -55,7 +75,6 @@ public class ShopItem : MonoBehaviour
                     if (float.TryParse(columns[targetColumnIndex], out float val))
                     {
                         abilityValue = val;
-                        Debug.Log($"[{itemName}] ID:{itemId} 重複{stackCount}回目の値 -> {abilityValue}");
                     }
                 }
                 break; //該当IDが見つかったらループ終了
