@@ -19,17 +19,21 @@ public class WandGridManager : MonoBehaviour
 
     [Header("マス目の見た目")]
     [SerializeField]
-    private Color cellColor = new Color(0.2f, 0.2f, 0.2f, 0.8f);
+    private Color cellColor =
+        new Color(0.2f, 0.2f, 0.2f, 0.8f);
 
     [Header("配置プレビュー")]
     [SerializeField]
-    private Color canPlaceColor = new Color(0f, 1f, 0.2f, 0.45f);
+    private Color canPlaceColor =
+        new Color(0f, 1f, 0.2f, 0.45f);
 
     [SerializeField]
-    private Color cannotPlaceColor = new Color(1f, 0f, 0f, 0.45f);
+    private Color cannotPlaceColor =
+        new Color(1f, 0f, 0f, 0.45f);
 
     private readonly Dictionary<Vector2Int, GridMateriaItem>
-        occupiedCells = new Dictionary<Vector2Int, GridMateriaItem>();
+        occupiedCells =
+            new Dictionary<Vector2Int, GridMateriaItem>();
 
     private readonly List<GameObject> gridCells =
         new List<GameObject>();
@@ -47,7 +51,10 @@ public class WandGridManager : MonoBehaviour
     {
         if (gridRoot == null)
         {
-            Debug.LogError("WandGridManager：Grid Rootが設定されていません。");
+            Debug.LogError(
+                "WandGridManager：Grid Rootが設定されていません。"
+            );
+
             enabled = false;
             return;
         }
@@ -56,6 +63,7 @@ public class WandGridManager : MonoBehaviour
         HideGrid();
     }
 
+    // グリッド生成
     private void CreateGrid()
     {
         foreach (GameObject cell in gridCells)
@@ -87,7 +95,8 @@ public class WandGridManager : MonoBehaviour
 
                 cell.transform.SetParent(gridRoot, false);
 
-                RectTransform rect = cell.GetComponent<RectTransform>();
+                RectTransform rect =
+                    cell.GetComponent<RectTransform>();
 
                 rect.anchorMin = new Vector2(0f, 1f);
                 rect.anchorMax = new Vector2(0f, 1f);
@@ -104,6 +113,7 @@ public class WandGridManager : MonoBehaviour
                 );
 
                 Image image = cell.GetComponent<Image>();
+
                 image.color = cellColor;
                 image.raycastTarget = false;
 
@@ -111,9 +121,12 @@ public class WandGridManager : MonoBehaviour
             }
         }
 
-        Debug.Log($"杖のマス目を作成：{gridWidth}×{gridHeight}");
+        Debug.Log(
+            $"杖のマス目を作成：{gridWidth}×{gridHeight}"
+        );
     }
 
+    // グリッド表示
     public void ShowGrid()
     {
         isGridVisible = true;
@@ -131,6 +144,7 @@ public class WandGridManager : MonoBehaviour
     public void HideGrid()
     {
         ClearPreview();
+
         ReturnAllMateriaToInventory();
 
         isGridVisible = false;
@@ -144,7 +158,7 @@ public class WandGridManager : MonoBehaviour
         Debug.Log("杖のマス目を非表示にしました。");
     }
 
-    // 配置済みマテリアをすべて回収
+    // 配置済みマテリアをすべて在庫へ戻す
     private void ReturnAllMateriaToInventory()
     {
         HashSet<GridMateriaItem> items =
@@ -156,14 +170,21 @@ public class WandGridManager : MonoBehaviour
                 items.Add(pair.Value);
         }
 
+        // 先に占有状態を空にする
         occupiedCells.Clear();
 
         foreach (GridMateriaItem item in items)
         {
-            item.ReturnToInventory();
+            if (item != null)
+            {
+                // ReturnToInventory内で所持数を返却
+                item.ReturnToInventory();
+            }
         }
 
-        Debug.Log("配置済みマテリアをすべて回収しました。");
+        Debug.Log(
+            "配置済みマテリアをすべて回収しました。"
+        );
     }
 
     // ドラッグ中の配置プレビュー
@@ -188,15 +209,27 @@ public class WandGridManager : MonoBehaviour
             return;
         }
 
-        int startX = Mathf.FloorToInt(localPoint.x / cellSize);
-        int startY = Mathf.FloorToInt(-localPoint.y / cellSize);
+        int startX =
+            Mathf.FloorToInt(localPoint.x / cellSize);
 
-        bool canPlace = CanPlace(item, startX, startY);
+        int startY =
+            Mathf.FloorToInt(-localPoint.y / cellSize);
 
-        ShowPreview(item, startX, startY, canPlace);
+        bool canPlace = CanPlace(
+            item,
+            startX,
+            startY
+        );
+
+        ShowPreview(
+            item,
+            startX,
+            startY,
+            canPlace
+        );
     }
 
-    // プレビューを表示
+    // プレビュー表示
     private void ShowPreview(
         GridMateriaItem item,
         int startX,
@@ -205,9 +238,8 @@ public class WandGridManager : MonoBehaviour
     {
         ClearPreview();
 
-        Color previewColor = canPlace
-            ? canPlaceColor
-            : cannotPlaceColor;
+        Color previewColor =
+            canPlace ? canPlaceColor : cannotPlaceColor;
 
         foreach (Vector2Int offset in item.Shape)
         {
@@ -220,7 +252,8 @@ public class WandGridManager : MonoBehaviour
 
             preview.transform.SetParent(gridRoot, false);
 
-            RectTransform rect = preview.GetComponent<RectTransform>();
+            RectTransform rect =
+                preview.GetComponent<RectTransform>();
 
             rect.anchorMin = new Vector2(0f, 1f);
             rect.anchorMax = new Vector2(0f, 1f);
@@ -237,6 +270,7 @@ public class WandGridManager : MonoBehaviour
             );
 
             Image image = preview.GetComponent<Image>();
+
             image.color = previewColor;
             image.raycastTarget = false;
 
@@ -276,16 +310,41 @@ public class WandGridManager : MonoBehaviour
             return false;
         }
 
-        int startX = Mathf.FloorToInt(localPoint.x / cellSize);
-        int startY = Mathf.FloorToInt(-localPoint.y / cellSize);
+        int startX =
+            Mathf.FloorToInt(localPoint.x / cellSize);
 
+        int startY =
+            Mathf.FloorToInt(-localPoint.y / cellSize);
+
+        // 配置可能か確認
         if (!CanPlace(item, startX, startY))
         {
             Debug.Log("この場所には配置できません。");
             return false;
         }
 
+        // 在庫から新しく装着するときだけ消費
+        if (!item.WasPlaced)
+        {
+            if (!WordsManager.UseWords(item.WordsID))
+            {
+                Debug.LogWarning(
+                    "マテリアの所持数が足りません。ID：" +
+                    item.WordsID
+                );
+
+                return false;
+            }
+
+            Debug.Log(
+                "マテリアを1個消費しました。ID：" +
+                item.WordsID
+            );
+        }
+
+        // 配置済みマテリアの移動なら消費しない
         PlaceAtCell(item, startX, startY);
+
         return true;
     }
 
@@ -309,7 +368,7 @@ public class WandGridManager : MonoBehaviour
 
             Vector2Int cell = new Vector2Int(x, y);
 
-            // ほかのマテリアがあれば配置不可
+            // 他のマテリアがあれば配置不可
             if (occupiedCells.ContainsKey(cell))
                 return false;
         }
@@ -335,7 +394,8 @@ public class WandGridManager : MonoBehaviour
 
         item.transform.SetParent(gridRoot, false);
 
-        RectTransform rect = item.GetComponent<RectTransform>();
+        RectTransform rect =
+            item.GetComponent<RectTransform>();
 
         rect.anchorMin = new Vector2(0f, 1f);
         rect.anchorMax = new Vector2(0f, 1f);
@@ -349,10 +409,15 @@ public class WandGridManager : MonoBehaviour
             -startY * cellSize
         );
 
-        item.SetPlaced(new Vector2Int(startX, startY));
+        item.SetPlaced(
+            new Vector2Int(startX, startY)
+        );
+
         item.RefreshShapeVisuals();
 
-        Debug.Log($"マテリア配置成功：X={startX}, Y={startY}");
+        Debug.Log(
+            $"マテリア配置成功：X={startX}, Y={startY}"
+        );
     }
 
     // マテリアをマス目から取り除く
@@ -386,11 +451,17 @@ public class WandGridManager : MonoBehaviour
 
         if (CanPlace(item, cell.x, cell.y))
         {
-            PlaceAtCell(item, cell.x, cell.y);
+            PlaceAtCell(
+                item,
+                cell.x,
+                cell.y
+            );
         }
         else
         {
-            Debug.LogWarning("マテリアを元の位置に戻せませんでした。");
+            Debug.LogWarning(
+                "マテリアを元の位置に戻せませんでした。"
+            );
         }
     }
 }
