@@ -154,8 +154,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da5fa7ea63b16df48a9cc5530caf2bf3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveBullet
-  moveSpeed: 10
-  rb: {fileID: 0}
+  moveSpeed: 15
+  rb: {fileID: 7185017339507589596}
   deleteTime: 5
   damage: 1
   hitEffect: {fileID: 0}

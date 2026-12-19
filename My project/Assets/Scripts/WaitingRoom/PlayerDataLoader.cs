@@ -13,7 +13,7 @@ public class PlayerDataLoader : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        moneyText.text = "Money:" + PlayerData.Money;
+        moneyText.text = "Coin:" + PlayerData.Money.ToString("N0");
        
     }
 }

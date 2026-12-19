@@ -930,6 +930,7 @@ GameObject:
   - component: {fileID: 188330792}
   - component: {fileID: 188330794}
   - component: {fileID: 188330793}
+  - component: {fileID: 188330795}
   m_Layer: 5
   m_Name: CoinText (TMP)
   m_TagString: Untagged
@@ -976,7 +977,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Coin
+  m_text: 'Coin:
 
 '
   m_isRightToLeft: 0
@@ -1058,6 +1059,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 188330791}
   m_CullTransparentMesh: 1
+--- !u!114 &188330795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188330791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 738f9264fa839194580e01ecd59797ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDataLoader
+  moneyText: {fileID: 188330793}
 --- !u!1 &206353169
 GameObject:
   m_ObjectHideFlags: 0
@@ -1258,9 +1272,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShoot
   bullet: {fileID: 7544612950525634718, guid: 2309ceed394465d44aead5f5ffce752d, type: 3}
   firePoint: {fileID: 387308936}
-  fireInterval: 1
   csv: {fileID: 4900000, guid: 55fb17386c0cbc449a7be2214df3eb1a, type: 3}
-  playerStatusList: []
+  playerStatusList:
+  - id: 0
+    attack: 0
+    hp: 0
+    needExp: 0
 --- !u!114 &345210568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1484,47 +1501,8 @@ MonoBehaviour:
     - moveType: 2
       enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
       appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
     - moveType: 2
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
-      appearanceWeight: 10
-    - moveType: 0
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
-      appearanceWeight: 80
-    - moveType: 0
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
-      appearanceWeight: 10
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
-    - moveType: 2
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
-      appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
-    - moveType: 0
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
-      appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
-    - moveType: 0
-      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      enemyPrefab: {fileID: 3693554749338190364, guid: 87897fed2ab312d4d8b7b071bc95c43f, type: 3}
       appearanceWeight: 100
     maxSpawnRows: 0
   - waveDuration: 30
@@ -1535,14 +1513,8 @@ MonoBehaviour:
     - moveType: 2
       enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
       appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
-    - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+    - moveType: 0
+      enemyPrefab: {fileID: 3693554749338190364, guid: 87897fed2ab312d4d8b7b071bc95c43f, type: 3}
       appearanceWeight: 100
     maxSpawnRows: 0
   - waveDuration: 30
@@ -1550,79 +1522,52 @@ MonoBehaviour:
     enemyMinRate: 1
     enemyMaxRate: 5
     enemyDatas:
-    - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+    - moveType: 2
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
       appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
-    - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
+    - moveType: 2
+      enemyPrefab: {fileID: 3693554749338190364, guid: 87897fed2ab312d4d8b7b071bc95c43f, type: 3}
       appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
-    - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
-      appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
-    - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
-      appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 3
-    enemyMinRate: 1
-    enemyMaxRate: 5
-    enemyDatas:
-    - moveType: 3
-      enemyPrefab: {fileID: 3693554749338190364, guid: 0c3a9ce3c1b4bb044b9b55d7c7a2f238, type: 3}
-      appearanceWeight: 100
-    maxSpawnRows: 0
-  - waveDuration: 30
-    spawnInterval: 1
-    enemyMinRate: 1
-    enemyMaxRate: 1
-    enemyDatas:
-    - moveType: 3
+    - moveType: 2
       enemyPrefab: {fileID: 4057440444416561056, guid: e4555d633fa7c3b44a48461330ea9c1c, type: 3}
       appearanceWeight: 100
-    maxSpawnRows: 1
+    maxSpawnRows: 0
   - waveDuration: 30
-    spawnInterval: 1
+    spawnInterval: 3
     enemyMinRate: 1
-    enemyMaxRate: 1
+    enemyMaxRate: 5
     enemyDatas:
-    - moveType: 3
+    - moveType: 0
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
+    - moveType: 0
+      enemyPrefab: {fileID: 3693554749338190364, guid: 87897fed2ab312d4d8b7b071bc95c43f, type: 3}
+      appearanceWeight: 100
+    - moveType: 0
       enemyPrefab: {fileID: 4057440444416561056, guid: e4555d633fa7c3b44a48461330ea9c1c, type: 3}
       appearanceWeight: 100
-    maxSpawnRows: 1
+    maxSpawnRows: 0
   - waveDuration: 30
-    spawnInterval: 1
+    spawnInterval: 3
     enemyMinRate: 1
-    enemyMaxRate: 1
+    enemyMaxRate: 5
     enemyDatas:
-    - moveType: 3
+    - moveType: 0
+      enemyPrefab: {fileID: 3693554749338190364, guid: d811a299628cdc148a55b491c5e01548, type: 3}
+      appearanceWeight: 100
+    - moveType: 0
+      enemyPrefab: {fileID: 3693554749338190364, guid: 87897fed2ab312d4d8b7b071bc95c43f, type: 3}
+      appearanceWeight: 100
+    - moveType: 0
       enemyPrefab: {fileID: 4057440444416561056, guid: e4555d633fa7c3b44a48461330ea9c1c, type: 3}
       appearanceWeight: 100
-    maxSpawnRows: 1
+    maxSpawnRows: 0
   - waveDuration: 30
-    spawnInterval: 1
+    spawnInterval: 3
     enemyMinRate: 1
     enemyMaxRate: 1
     enemyDatas:
-    - moveType: 3
+    - moveType: 2
       enemyPrefab: {fileID: 561655973673285227, guid: 500d0c3bf2e07e242b7ea99541ae850c, type: 3}
       appearanceWeight: 100
     maxSpawnRows: 1
@@ -1630,7 +1575,7 @@ MonoBehaviour:
   waveText: {fileID: 888957119}
   damageZ: -11.5
   playerTransform: {fileID: 345210571}
-  csv: {fileID: 4900000, guid: c9edb7c68c90c8f44bed6d16adf48030, type: 3}
+  csv: {fileID: 4900000, guid: 60741e1bd80d6584b8ad2b8346b46879, type: 3}
 --- !u!4 &374898041
 Transform:
   m_ObjectHideFlags: 0
@@ -1640,7 +1585,7 @@ Transform:
   m_GameObject: {fileID: 374898039}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalPosition: {x: 0, y: -0, z: 0.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1943,7 +1888,7 @@ Transform:
   m_GameObject: {fileID: 566969390}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.3, y: 0.5, z: 18}
+  m_LocalPosition: {x: -1.3, y: 0.5, z: 16.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1966,7 +1911,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -2518,7 +2463,7 @@ Transform:
   m_GameObject: {fileID: 734016646}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 18}
+  m_LocalPosition: {x: 0, y: 0.5, z: 16.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2541,7 +2486,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -3493,7 +3438,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &928612488
 Transform:
   m_ObjectHideFlags: 0
@@ -3537,7 +3482,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 928612487}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -3763,7 +3708,7 @@ Transform:
   m_GameObject: {fileID: 1005458825}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.73, y: 0.5, z: 18}
+  m_LocalPosition: {x: -2.73, y: 0.5, z: 16.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3786,7 +3731,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -4600,7 +4545,7 @@ Transform:
   m_GameObject: {fileID: 1224130365}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.98, y: 0.5, z: 18}
+  m_LocalPosition: {x: 2.98, y: 0.5, z: 16.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4623,7 +4568,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -5893,7 +5838,7 @@ Transform:
   m_GameObject: {fileID: 1615411035}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.58, y: 0.5, z: 18}
+  m_LocalPosition: {x: 1.58, y: 0.5, z: 16.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5916,7 +5861,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}

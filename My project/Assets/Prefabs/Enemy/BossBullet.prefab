@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 905170315563407959}
   - component: {fileID: 6311458119298110482}
   - component: {fileID: 4777961539429387310}
+  - component: {fileID: 4057318397516018168}
   m_Layer: 0
   m_Name: BossBullet
   m_TagString: Untagged
@@ -136,7 +137,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -154,3 +155,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossBullet
   destroyTime: 10
+--- !u!114 &4057318397516018168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7379810695313767241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89dbf514c5911204fbe3518d9a205aba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBullet
+  lifeTime: 5
+  damage: 1
