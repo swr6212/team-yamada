@@ -55,4 +55,11 @@ public class EnemyShooter : MonoBehaviour
             bulletScript.SetDirection(direction, bulletSpeed);
         }
     }
+
+    // public の関数 SetTarget を作る。受け取るのは Transform
+    public void SetTarget(Transform target)
+    {
+        //   受け取った値を playerPos に入れる
+        playerPos = target;
+    }
 }
