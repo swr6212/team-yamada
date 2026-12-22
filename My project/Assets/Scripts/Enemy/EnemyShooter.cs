@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnemyShooter : MonoBehaviour
@@ -10,6 +9,9 @@ public class EnemyShooter : MonoBehaviour
     [Header("発射設定")]
     [SerializeField] private float fireInterval = 2f;
     [SerializeField] private float bulletSpeed = 10f;
+
+    [Header("プレイヤーの位置")]
+    [SerializeField] private Transform playerPos;
 
     private float timer;
 
@@ -33,6 +35,10 @@ public class EnemyShooter : MonoBehaviour
     {
         // FirePointの正面方向を取得する
         Vector3 direction = firePoint.forward;
+        if(playerPos != null)
+        {
+            direction = (playerPos.position - firePoint.position).normalized;
+        }
 
         // 弾を生成する
         GameObject bullet = Instantiate(

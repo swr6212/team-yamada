@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public enum MoveType
 {
@@ -20,14 +20,14 @@ public class Enemy : MonoBehaviour
     [SerializeField] private int damage;
     [SerializeField] private float homingZ;
     [SerializeField] private float stopDuration;
-    [SerializeField]private float dropRate = 0.5f; //ƒhƒƒbƒv—¦
-    [SerializeField]private int dropWeaponId = 0; //ƒhƒƒbƒv‚·‚é•Ší‚ÌID
-    [SerializeField]private int dropMoney = 0;//ƒhƒƒbƒv‚·‚é‹àŠz
+    [SerializeField]private float dropRate = 0.5f; //ãƒ‰ãƒ­ãƒƒãƒ—ç‡
+    [SerializeField]private int dropWeaponId = 0; //ãƒ‰ãƒ­ãƒƒãƒ—ã™ã‚‹æ­¦å™¨ã®ID
+    [SerializeField]private int dropMoney = 0;//ãƒ‰ãƒ­ãƒƒãƒ—ã™ã‚‹é‡‘é¡
     [SerializeField] private int dropExp = 1;
     [SerializeField] private int enemyId;
     private int nowhp;
-    private bool hasTriggered = false;//”­“®‚µ‚½‚©
-    private float damageZ;
+    private bool hasTriggered = false;//ç™ºå‹•ã—ãŸã‹
+    private float damageZ = -100;
     private Transform playerTransform;
     bool isStop = false;
     float stopTimer = 0;

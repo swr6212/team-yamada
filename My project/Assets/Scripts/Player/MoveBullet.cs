@@ -22,6 +22,11 @@ public class MoveBullet : MonoBehaviour
         rb.linearVelocity = direction.normalized * moveSpeed;
     }
 
+    public void IndirectFire(Vector3 bulletSpeed)
+    {
+        rb.linearVelocity = bulletSpeed;
+    }
+
     public void SendDamage(int damageAmount)
     {
         damage = damageAmount;
