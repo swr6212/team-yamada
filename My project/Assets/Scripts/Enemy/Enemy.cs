@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections;
 
 public enum MoveType
 {
@@ -32,12 +33,27 @@ public class Enemy : MonoBehaviour
     bool isStop = false;
     float stopTimer = 0;
 
+    [Header("ダメージ演出")]
+    private Renderer[] renderers; //敵の見た目を覚える配列
+    private Color[] colors; //元の色を覚える配列
+    [SerializeField] private float redTime = 0.1f;
+
     void Awake()
     {
         nowhp = hp;
         if(enemyShooter != null )
         {
             enemyShooter.enabled = false;
+        }
+
+        // モデルが子オブジェクトに分かれているので、まとめて取得する
+        renderers = GetComponentsInChildren<Renderer> ();
+
+        // 連続で当たると赤い状態を「元の色」として覚えてしまうので、最初に保存する
+        colors = new Color[renderers.Length];
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            colors[i] = renderers[i]. material.color;
         }
     }
 
@@ -101,18 +117,23 @@ public class Enemy : MonoBehaviour
             return;
         }
         nowhp -= damage;
-        if(nowhp <= 0)
+        if (nowhp <= 0)
         {
             Destroy(gameObject);
             GameManager.AddDefeatedEnemy();
             GameManager.AddScore(10);
             PlayerData.AddMoney(dropMoney);
             PlayerData.AddExp(dropExp);
-            if(dropWeaponId > 0 && Random.value < dropRate)
+            if (dropWeaponId > 0 && Random.value < dropRate)
             {
                 WeaponsManager.AddWeapon(dropWeaponId);
             }
         }
+        else
+        {
+            StartCoroutine(DamageChangeColor());
+        }
+            
     }
 
     private void Move()
@@ -159,5 +180,21 @@ public class Enemy : MonoBehaviour
     public int EnemyId
     {
         get { return enemyId; }
+    }
+
+    // 一瞬で戻すと見えないので、少し待ってから元の色にする
+    IEnumerator DamageChangeColor()
+    {
+       for(int i = 0; i < renderers.Length; i++) 
+       {
+            renderers[i].material.color = Color.red;
+       }
+
+        yield return new WaitForSeconds(redTime);
+       
+       for(int i = 0; i < renderers.Length; i++)
+       {
+            renderers[i].material.color = colors[i];
+       }
     }
 }
